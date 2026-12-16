@@ -93,9 +93,16 @@ const productGroup = (product) => {
   return 'Sports, Fitness & Teamwear';
 };
 
-function routePath() { return window.location.pathname.replace(/\/$/, '') || '/'; }
+function routePath() {
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const pathname = window.location.pathname;
+  const scopedPath = basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) : pathname;
+  return scopedPath.replace(/\/$/, '') || '/';
+}
 function AppLink({ href, children, className = '', onClick, ...rest }) {
-  return <a className={className} href={href} onClick={onClick} {...rest}>{children}</a>;
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const resolvedHref = href.startsWith('/') && !href.startsWith('//') ? `${basePath}${href}` : href;
+  return <a className={className} href={resolvedHref} onClick={onClick} {...rest}>{children}</a>;
 }
 
 function Preloader({ onDone }) {
