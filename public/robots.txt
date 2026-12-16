@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Replace the placeholder domain below before launch.
+Sitemap: https://APPROVED-DOMAIN.example/sitemap.xml

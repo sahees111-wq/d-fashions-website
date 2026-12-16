@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace APPROVED-DOMAIN.example with the approved public domain before launch. -->
+  <url><loc>https://APPROVED-DOMAIN.example/</loc></url>
+  <url><loc>https://APPROVED-DOMAIN.example/about</loc></url>
+  <url><loc>https://APPROVED-DOMAIN.example/products</loc></url>
+  <url><loc>https://APPROVED-DOMAIN.example/manufacturing</loc></url>
+  <url><loc>https://APPROVED-DOMAIN.example/process</loc></url>
+  <url><loc>https://APPROVED-DOMAIN.example/quality</loc></url>
+  <url><loc>https://APPROVED-DOMAIN.example/contact</loc></url>
+</urlset>
