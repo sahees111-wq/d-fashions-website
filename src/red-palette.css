@@ -161,6 +161,14 @@ body{text-align:center}
 @media (max-width:900px){.brand{left:22px}.desktop-nav{display:none}.hero-actions{align-items:center}.story-card{right:auto;transform:none}.footer-top{display:flex}}
 @media (max-width:700px){.hero h1{white-space:normal}}
 
+/* Keep the mobile values cards and their text blocks centred. */
+@media (max-width:700px){
+  .values-grid{width:100%;justify-items:center;text-align:center}
+  .values-grid .value{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .values-grid .value h3,.values-grid .value p{margin-left:auto;margin-right:auto;text-align:center}
+  .values-grid .value p{width:min(100%,340px);max-width:340px}
+}
+
 /* Moving red atmosphere across the site. */
 body{background:#180207!important;background-image:radial-gradient(circle at 12% 18%,rgba(255,28,55,.42),transparent 32%),radial-gradient(circle at 86% 72%,rgba(154,0,22,.52),transparent 36%),linear-gradient(120deg,#080308,#3a050d,#110308,#5a0714,#0b0308)!important;background-size:180% 180%,180% 180%,260% 260%!important;background-attachment:fixed!important;animation:redAtmosphere 20s ease-in-out infinite!important}
 main,.footer{background:transparent!important}
