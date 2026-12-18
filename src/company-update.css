@@ -1,0 +1,7 @@
+.brand-logo,.footer-logo{object-fit:contain;background:#fff;border-radius:4px;filter:none!important}
+.mission-vision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mission-vision article{padding:clamp(24px,4vw,48px);border:1px solid rgba(255,255,255,.2);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,30,60,.08));text-align:center}
+.mission-vision h2{font-size:clamp(30px,4vw,52px);line-height:1.15;margin:16px 0 24px}
+.mission-vision p{color:#eee3e6;line-height:1.8;margin:0;text-wrap:pretty}
+.management-list article img{border-radius:50%;object-fit:contain;aspect-ratio:1;filter:none!important}
+@media(max-width:760px){.mission-vision-grid{grid-template-columns:1fr}}
