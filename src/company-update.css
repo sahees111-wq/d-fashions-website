@@ -31,6 +31,15 @@
   .menu-toggle{width:38px;height:38px}
 }
 
+/* The contact banner already contains the primary CTA; avoid a second floating CTA. */
+.floating-contact{display:none!important}
+@media(max-width:900px){
+  .site-header .brand{height:46px;align-items:center}
+  .site-header .brand-logo{display:block;width:154px;height:auto;max-height:44px}
+  .contact-banner .container{text-align:center}
+  .contact-banner .button{margin-inline:auto}
+}
+
 /* Keep one document scroll container and give it a clear red treatment. */
 html{overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ff304d #14070b}
 body{overflow:visible;overflow-x:clip}
