@@ -5,6 +5,7 @@ import './red-palette.css';
 import './legacy.css';
 import './product-order.css';
 import './company-update.css';
+import './product-intro.css';
 
 const Icon = ({children, size=18}) => <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{children}</svg>;
 const ArrowUpRight = ({size=18}) => <Icon size={size}><path d="M7 17 17 7M8 7h9v9" /></Icon>;
@@ -131,7 +132,7 @@ const slugify = value => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z
 const productBySlug = slug => catalog.find(product => slugify(product.name) === slug);
 const productDescription = product => `${product.name} custom-made by D Fashions in Sri Lanka. Request a quotation for your preferred colours, branding, sizes, quantity, and delivery timeline.`;
 const whatsappUrl = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-const preloaderProducts = catalog.slice(0, 8);
+const preloaderProducts = ['Polo Shirts', 'Hoodies', 'Compression Shorts', 'Trousers', 'Sports Bags'].map(name => catalog.find(product => product.name === name)).filter(Boolean);
 
 function routePath() {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -146,20 +147,19 @@ function AppLink({ href, children, className = '', onClick, ...rest }) {
 }
 
 function Preloader({ onDone }) {
-  const [visible, setVisible] = useState(!sessionStorage.getItem('df-preloaded-orbit'));
+  const [visible, setVisible] = useState(() => routePath() === '/');
   useEffect(() => {
     if (!visible) { onDone?.(); return; }
-    const timer = setTimeout(() => { sessionStorage.setItem('df-preloaded-orbit', '1'); setVisible(false); onDone?.(); }, 1400);
+    const timer = setTimeout(() => { setVisible(false); onDone?.(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 4800);
     return () => clearTimeout(timer);
   }, [visible, onDone]);
   if (!visible) return null;
   return <div className="preloader product-preloader" aria-label="Loading D Fashions" role="status">
     <div className="preloader-orbit">
       <div className="preloader-orbit-track">
-        {preloaderProducts.map((product, index) => <div className="preloader-product-slot" key={product.name} style={{ '--orbit-index': index }}><div className="preloader-product-card"><img src={product.image} alt="" /></div></div>)}
+        {preloaderProducts.map((product, index) => <div className="preloader-product-slot" key={product.name} style={{ '--orbit-index': index, '--angle': `${index * 72}deg`, '--counter-angle': `${index * -72}deg`, '--row-x': `${(index - 2) * 18}vw` }}><div className="preloader-product-card"><img src={product.image} alt="" /></div></div>)}
       </div>
     </div>
-    <div className="preloader-center"><span className="preloader-center-ring" /><img src={assetPath('/assets/df-logo-approved.png')} alt="D Fashions" /><span>Custom apparel · Made in Sri Lanka</span></div>
   </div>;
 }
 
