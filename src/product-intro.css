@@ -14,4 +14,6 @@
   86%,100%{opacity:1;transform:translate(-50%,-50%) translateX(var(--row-x)) scale(1)}
 }
 @keyframes intro-dismiss{from{opacity:1}to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.product-preloader{display:none}}
+/* This explicitly requested intro keeps its own timing under global motion rules. */
+.preloader.product-preloader{display:grid!important;animation-duration:.5s!important;animation-delay:8s!important}
+.product-preloader .preloader-product-slot{animation-duration:8s!important;animation-iteration-count:1!important}

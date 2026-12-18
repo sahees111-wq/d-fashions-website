@@ -150,7 +150,7 @@ function Preloader({ onDone }) {
   const [visible, setVisible] = useState(() => routePath() === '/');
   useEffect(() => {
     if (!visible) { onDone?.(); return; }
-    const timer = setTimeout(() => { setVisible(false); onDone?.(); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 8500);
+    const timer = setTimeout(() => { setVisible(false); onDone?.(); }, 8500);
     return () => clearTimeout(timer);
   }, [visible, onDone]);
   if (!visible) return null;
