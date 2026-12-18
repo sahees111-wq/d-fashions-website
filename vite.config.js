@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/app-management-update.js',
+        entryFileNames: 'assets/app-products-update.js',
         chunkFileNames: 'assets/[name].js',
           assetFileNames: (assetInfo) => assetInfo.name === 'index.css' ? 'assets/index-management-update.css' : 'assets/[name][extname]',
       },
