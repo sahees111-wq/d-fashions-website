@@ -3,7 +3,7 @@
 .product-preloader .preloader-orbit{animation:none}
 .product-preloader .preloader-orbit:before,.product-preloader .preloader-orbit:after{display:none}
 .product-preloader .preloader-orbit-track{animation:none}
-.product-preloader .preloader-product-slot{width:clamp(64px,12vw,180px);height:clamp(90px,16vw,220px);margin:0;animation:intro-path 8s cubic-bezier(.45,0,.2,1) both;transform:translate(-50%,-50%);will-change:transform,opacity}
+.product-preloader .preloader-product-slot{width:clamp(58px,10vw,160px);height:clamp(82px,14vw,200px);margin:0;animation:intro-path 8s cubic-bezier(.22,.8,.2,1) both;transform:translate(-50%,-50%);will-change:transform,opacity}
 .product-preloader .preloader-product-card{width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;opacity:1;animation:none}
 .product-preloader .preloader-product-card img{width:100%;height:100%;border-radius:0;filter:none;object-fit:contain}
 @keyframes intro-path{
