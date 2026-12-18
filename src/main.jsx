@@ -132,7 +132,7 @@ const slugify = value => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z
 const productBySlug = slug => catalog.find(product => slugify(product.name) === slug);
 const productDescription = product => `${product.name} custom-made by D Fashions in Sri Lanka. Request a quotation for your preferred colours, branding, sizes, quantity, and delivery timeline.`;
 const whatsappUrl = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-const preloaderProducts = ['Polo Shirts', 'Hoodies', 'Compression Shorts', 'Trousers', 'Sports Bags'].map(name => catalog.find(product => product.name === name)).filter(Boolean);
+const preloaderProducts = ['Polo Shirts', 'Hoodies', 'Trousers', 'Sports Bags', 'Official Tie', 'School Tie', 'Custom Printed Mug', 'Custom Branded Flag 01', 'Maliban Promotional Mugs'].map(name => catalog.find(product => product.name === name)).filter(Boolean);
 
 function routePath() {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -157,7 +157,7 @@ function Preloader({ onDone }) {
   return <div className="preloader product-preloader" aria-label="Loading D Fashions" role="status">
     <div className="preloader-orbit">
       <div className="preloader-orbit-track">
-        {preloaderProducts.map((product, index) => <div className="preloader-product-slot" key={product.name} style={{ '--orbit-index': index, '--angle': `${index * 72}deg`, '--counter-angle': `${index * -72}deg`, '--row-x': `${(index - 2) * 18}vw` }}><div className="preloader-product-card"><img src={product.image} alt="" /></div></div>)}
+        {preloaderProducts.map((product, index) => { const angle = (360 / preloaderProducts.length) * index; const rowPosition = index - ((preloaderProducts.length - 1) / 2); return <div className="preloader-product-slot" key={product.name} style={{ '--orbit-index': index, '--angle': `${angle}deg`, '--counter-angle': `${-angle}deg`, '--row-x': `${rowPosition * 12.5}vw` }}><div className="preloader-product-card"><img src={product.image} alt="" /></div></div>; })}
       </div>
     </div>
   </div>;
