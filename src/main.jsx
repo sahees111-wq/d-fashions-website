@@ -146,10 +146,10 @@ function AppLink({ href, children, className = '', onClick, ...rest }) {
 }
 
 function Preloader({ onDone }) {
-  const [visible, setVisible] = useState(!sessionStorage.getItem('df-preloaded'));
+  const [visible, setVisible] = useState(!sessionStorage.getItem('df-preloaded-orbit'));
   useEffect(() => {
     if (!visible) { onDone?.(); return; }
-    const timer = setTimeout(() => { sessionStorage.setItem('df-preloaded', '1'); setVisible(false); onDone?.(); }, 1400);
+    const timer = setTimeout(() => { sessionStorage.setItem('df-preloaded-orbit', '1'); setVisible(false); onDone?.(); }, 1400);
     return () => clearTimeout(timer);
   }, [visible, onDone]);
   if (!visible) return null;
