@@ -12,6 +12,8 @@
 .site-credit{color:#aaa2ad}
 .site-credit a{color:#ff8792;text-decoration:underline;text-underline-offset:3px;transition:color .25s ease,opacity .25s ease}
 .site-credit a:hover{color:#fff;opacity:.9}
+.footer-brand{width:100%;justify-content:center}
+.footer-logo{margin-inline:auto}
 @media(min-width:901px){
   .site-header{align-items:center}
   .site-header>.brand{flex:none;align-self:center}
