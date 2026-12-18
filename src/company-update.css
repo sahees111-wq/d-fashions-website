@@ -56,3 +56,11 @@ html::-webkit-scrollbar{width:12px}
 html::-webkit-scrollbar-track{background:linear-gradient(180deg,#12060a,#250811 50%,#0c0508)}
 html::-webkit-scrollbar-thumb{min-height:72px;border:3px solid #12060a;border-radius:999px;background:linear-gradient(180deg,#ff6674,#ff1837 48%,#9d0017);box-shadow:0 0 12px rgba(255,35,60,.75)}
 html::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ff9ba5,#ff304d 48%,#d60022);box-shadow:0 0 18px rgba(255,35,60,.95)}
+
+/* Increase red section labels and index numbers for comfortable reading. */
+.eyebrow{font-size:14px;line-height:1.35;letter-spacing:.14em}
+.quality-number,.process-no,.value>span,.card-number{font-size:14px!important;line-height:1.3}
+@media(max-width:560px){
+  .eyebrow{font-size:12px}
+  .quality-number,.process-no,.value>span,.card-number{font-size:13px!important}
+}
