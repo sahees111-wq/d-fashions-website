@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-# Replace the placeholder domain below before launch.
-Sitemap: https://APPROVED-DOMAIN.example/sitemap.xml
+Sitemap: https://sahees111-wq.github.io/d-fashions-website/sitemap.xml
