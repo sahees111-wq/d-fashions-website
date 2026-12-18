@@ -131,6 +131,7 @@ const slugify = value => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z
 const productBySlug = slug => catalog.find(product => slugify(product.name) === slug);
 const productDescription = product => `${product.name} custom-made by D Fashions in Sri Lanka. Request a quotation for your preferred colours, branding, sizes, quantity, and delivery timeline.`;
 const whatsappUrl = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+const preloaderProducts = catalog.slice(0, 8);
 
 function routePath() {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -148,14 +149,17 @@ function Preloader({ onDone }) {
   const [visible, setVisible] = useState(!sessionStorage.getItem('df-preloaded'));
   useEffect(() => {
     if (!visible) { onDone?.(); return; }
-    const timer = setTimeout(() => { sessionStorage.setItem('df-preloaded', '1'); setVisible(false); onDone?.(); }, 700);
+    const timer = setTimeout(() => { sessionStorage.setItem('df-preloaded', '1'); setVisible(false); onDone?.(); }, 1400);
     return () => clearTimeout(timer);
   }, [visible, onDone]);
   if (!visible) return null;
-  return <div className="preloader" aria-label="Loading D Fashions" role="status">
-    <div className="orbit orbit-a"><span className="orbit-chip">DF</span></div>
-    <div className="orbit orbit-b"><span className="orbit-chip soft">DF</span></div>
-    <div className="loader-core"><span className="eyebrow">D FASHIONS</span><strong>Crafted<br /><em>with intent.</em></strong><div className="loader-line"><span /></div></div>
+  return <div className="preloader product-preloader" aria-label="Loading D Fashions" role="status">
+    <div className="preloader-orbit">
+      <div className="preloader-orbit-track">
+        {preloaderProducts.map((product, index) => <div className="preloader-product-slot" key={product.name} style={{ '--orbit-index': index }}><div className="preloader-product-card"><img src={product.image} alt="" /></div></div>)}
+      </div>
+    </div>
+    <div className="preloader-center"><span className="preloader-center-ring" /><img src={assetPath('/assets/df-logo-approved.png')} alt="D Fashions" /><span>Custom apparel · Made in Sri Lanka</span></div>
   </div>;
 }
 
