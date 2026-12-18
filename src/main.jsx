@@ -301,7 +301,7 @@ function pageForPath(path) {
     const product = productBySlug(path.slice('/products/'.length));
     return product ? <ProductDetails product={product} /> : <NotFound />;
   }
-  return ({'/': <Home />, '/about': <AboutSafe />, '/branches': <Branches />, '/services': <Services />, '/products': <Products />, '/gallery': <Gallery />, '/manufacturing': <Manufacturing />, '/process': <Process />, '/quality': <Quality />, '/contact': <LegacyContact />})[path] || <NotFound />;
+  return ({'/': <Home />, '/about': <About />, '/branches': <Branches />, '/services': <Services />, '/products': <Products />, '/gallery': <Gallery />, '/manufacturing': <Manufacturing />, '/process': <Process />, '/quality': <Quality />, '/contact': <LegacyContact />})[path] || <NotFound />;
 }
 
 function App() {
