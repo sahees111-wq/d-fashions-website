@@ -88,7 +88,7 @@ const productData = [
 const userProductData = [
   { name: 'Custom Sports Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-custom-hoodies.webp' },
   { name: 'Custom Cricket Jerseys', category: 'Teamwear', image: '/assets/user-products-cutout/sports-cricket-jerseys.webp' },
-  { name: 'Custom Cricket Polo Shirts', category: 'Teamwear', image: '/assets/custom-cricket-sublimation-shirts.png' },
+  { name: 'Custom Cricket Sublimation Shirts', category: 'Teamwear', image: '/assets/user-products-cutout/sports-cricket-polo.webp' },
   { name: 'Custom Black Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-black-hoodies.webp' },
   { name: 'Custom School Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-school-hoodies.webp' },
   { name: 'Custom College Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-mahamaya-hoodie.webp' },
@@ -129,7 +129,7 @@ const catalog = [...productData, ...userProductData];
 const WHATSAPP_NUMBER = '94754739447';
 const SITE_URL = 'https://sahees111-wq.github.io/d-fashions-website';
 const slugify = value => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const productBySlug = slug => catalog.find(product => slugify(product.name) === slug);
+const productBySlug = slug => catalog.find(product => slugify(product.name) === slug || (product.name === 'Custom Cricket Sublimation Shirts' && slug === 'custom-cricket-polo-shirts'));
 const productDescription = product => `${product.name} custom-made by D Fashions in Sri Lanka. Request a quotation for your preferred colours, branding, sizes, quantity, and delivery timeline.`;
 const whatsappUrl = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 const preloaderProducts = ['Polo Shirts', 'Hoodies', 'Trousers', 'Sports Bags', 'Official Tie', 'School Tie', 'Custom Printed Mug', 'Flag Print', 'Cricket Uniforms', 'Sports Caps'].map(name => productData.find(product => product.name === name)).filter(Boolean);
