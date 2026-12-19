@@ -7,9 +7,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/app-intro-v11.js',
+        entryFileNames: 'assets/app-intro-v12.js',
         chunkFileNames: 'assets/[name].js',
-          assetFileNames: (assetInfo) => assetInfo.name === 'index.css' ? 'assets/index-intro-v11.css' : 'assets/[name][extname]',
+          assetFileNames: (assetInfo) => assetInfo.name === 'index.css' ? 'assets/index-intro-v12.css' : 'assets/[name][extname]',
       },
     },
   },

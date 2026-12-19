@@ -88,7 +88,7 @@ const productData = [
 const userProductData = [
   { name: 'Custom Sports Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-custom-hoodies.webp' },
   { name: 'Custom Cricket Jerseys', category: 'Teamwear', image: '/assets/user-products-cutout/sports-cricket-jerseys.webp' },
-  { name: 'Custom Cricket Polo Shirts', category: 'Teamwear', image: '/assets/user-products-cutout/sports-cricket-polo.webp' },
+  { name: 'Custom Cricket Polo Shirts', category: 'Teamwear', image: '/assets/custom-cricket-sublimation-shirts.png' },
   { name: 'Custom Black Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-black-hoodies.webp' },
   { name: 'Custom School Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-school-hoodies.webp' },
   { name: 'Custom College Hoodies', category: 'Teamwear', image: '/assets/user-products-cutout/sports-mahamaya-hoodie.webp' },
