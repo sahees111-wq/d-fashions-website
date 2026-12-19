@@ -73,7 +73,7 @@ const galleryCollections = [
 const legacyHomeHighlights = [
   { title: 'Sublimation T-Shirts', image: '/assets/legacy/689105299_1613133177483585_983641126762484441_n.jpg', text: 'Vibrant, fade-resistant full-print jerseys engineered for sports teams, events, and casual performance wear.' },
   { title: 'Pique Polo T-Shirts', image: '/assets/legacy/690633580_1612233217573581_6375473626672064784_n.jpg', text: 'Smart, durable, and comfortable collared polos tailored for corporate uniforms and brand representation.' },
-  { title: 'Collar/Cuff Knitting', image: '/assets/legacy/597864720_1479126554217582_550150020889744410_n.jpg', text: 'Hand-made collar knitting with custom logos, size ranges, and premium finishing.' },
+  { title: 'Collar/Cuff Knitting', image: '/assets/collar-design.jpeg', text: 'Hand-made collar knitting with custom logos, size ranges, and premium finishing.' },
 ];
 
 const productData = [
