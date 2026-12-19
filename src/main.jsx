@@ -47,7 +47,7 @@ const legacyProducts = [
   { no: '02', title: 'Screen Printing', image: '/assets/legacy/screenprinting.jpg', text: 'Built for high-durability and rich, solid colour vibrancy, our professional screen printing service delivers crispness for bulk custom apparel. Premium eco-friendly inks and precise stencil alignment help every graphic stand out through heavy daily wear.' },
   { no: '03', title: 'Pique T-Shirts', image: '/assets/legacy/pk.jpg', text: 'The gold standard for corporate identity and everyday premium wear. Our pique T-shirts feature durable, breathable cotton-blend textiles with a classic textured weave, tailored for a professional structured fit and long-lasting comfort.' },
   { no: '04', title: 'Caps', image: '/assets/legacy/cap.jpg', text: 'Complete your brand uniform or merchandise line with custom-branded caps. Structured panels, durable stitching, adjustable closures, crisp embroidery, and clean screen prints provide comfort, sun protection, and high-impact visibility.' },
-  { no: '05', title: 'Collar & Cuff Knitting', image: '/assets/collar-design.jpeg', images: ['/assets/collar-design.jpeg', '/assets/collar-cuff-collection.png'], text: 'Precision-engineered in-house to match a garment’s exact colourways, tension, and texture. Custom collar and cuff knitting creates a polished finish for polo T-shirts, preventing sagging and helping retain shape through daily use.' },
+  { no: '05', title: 'Collar & Cuff Knitting', image: '/assets/collar-cuff-collection.png', text: 'Precision-engineered in-house to match a garment’s exact colourways, tension, and texture. Custom collar and cuff knitting creates a polished finish for polo T-shirts, preventing sagging and helping retain shape through daily use.' },
   { no: '06', title: 'Wristbands', image: '/assets/legacy/wrist.jpg', text: 'High-absorbency, durable custom wristbands engineered for sports teams, fitness events, and promotional merchandise. Stretch cotton blends provide a secure fit while displaying team colours, logos, and woven branding.' },
 ];
 
@@ -73,7 +73,7 @@ const galleryCollections = [
 const legacyHomeHighlights = [
   { title: 'Sublimation T-Shirts', image: '/assets/legacy/689105299_1613133177483585_983641126762484441_n.jpg', text: 'Vibrant, fade-resistant full-print jerseys engineered for sports teams, events, and casual performance wear.' },
   { title: 'Pique Polo T-Shirts', image: '/assets/legacy/690633580_1612233217573581_6375473626672064784_n.jpg', text: 'Smart, durable, and comfortable collared polos tailored for corporate uniforms and brand representation.' },
-  { title: 'Collar/Cuff Knitting', image: '/assets/collar-design.jpeg', images: ['/assets/collar-design.jpeg', '/assets/collar-cuff-collection.png'], text: 'Hand-made collar knitting with custom logos, size ranges, and premium finishing.' },
+  { title: 'Collar/Cuff Knitting', image: '/assets/collar-design.jpeg', text: 'Hand-made collar knitting with custom logos, size ranges, and premium finishing.' },
 ];
 
 const productData = [
