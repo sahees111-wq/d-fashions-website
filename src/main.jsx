@@ -47,7 +47,7 @@ const legacyProducts = [
   { no: '02', title: 'Screen Printing', image: '/assets/legacy/screenprinting.jpg', text: 'Built for high-durability and rich, solid colour vibrancy, our professional screen printing service delivers crispness for bulk custom apparel. Premium eco-friendly inks and precise stencil alignment help every graphic stand out through heavy daily wear.' },
   { no: '03', title: 'Pique T-Shirts', image: '/assets/legacy/pk.jpg', text: 'The gold standard for corporate identity and everyday premium wear. Our pique T-shirts feature durable, breathable cotton-blend textiles with a classic textured weave, tailored for a professional structured fit and long-lasting comfort.' },
   { no: '04', title: 'Caps', image: '/assets/legacy/cap.jpg', text: 'Complete your brand uniform or merchandise line with custom-branded caps. Structured panels, durable stitching, adjustable closures, crisp embroidery, and clean screen prints provide comfort, sun protection, and high-impact visibility.' },
-  { no: '05', title: 'Collar & Cuff Knitting', image: '/assets/legacy/collar.jpg', text: 'Precision-engineered in-house to match a garment’s exact colourways, tension, and texture. Custom collar and cuff knitting creates a polished finish for polo T-shirts, preventing sagging and helping retain shape through daily use.' },
+  { no: '05', title: 'Collar & Cuff Knitting', image: '/assets/collar-design.jpeg', images: ['/assets/collar-design.jpeg', '/assets/collar-cuff-collection.png'], text: 'Precision-engineered in-house to match a garment’s exact colourways, tension, and texture. Custom collar and cuff knitting creates a polished finish for polo T-shirts, preventing sagging and helping retain shape through daily use.' },
   { no: '06', title: 'Wristbands', image: '/assets/legacy/wrist.jpg', text: 'High-absorbency, durable custom wristbands engineered for sports teams, fitness events, and promotional merchandise. Stretch cotton blends provide a secure fit while displaying team colours, logos, and woven branding.' },
 ];
 
@@ -73,7 +73,7 @@ const galleryCollections = [
 const legacyHomeHighlights = [
   { title: 'Sublimation T-Shirts', image: '/assets/legacy/689105299_1613133177483585_983641126762484441_n.jpg', text: 'Vibrant, fade-resistant full-print jerseys engineered for sports teams, events, and casual performance wear.' },
   { title: 'Pique Polo T-Shirts', image: '/assets/legacy/690633580_1612233217573581_6375473626672064784_n.jpg', text: 'Smart, durable, and comfortable collared polos tailored for corporate uniforms and brand representation.' },
-  { title: 'Collar/Cuff Knitting', image: '/assets/collar-design.jpeg', text: 'Hand-made collar knitting with custom logos, size ranges, and premium finishing.' },
+  { title: 'Collar/Cuff Knitting', image: '/assets/collar-design.jpeg', images: ['/assets/collar-design.jpeg', '/assets/collar-cuff-collection.png'], text: 'Hand-made collar knitting with custom logos, size ranges, and premium finishing.' },
 ];
 
 const productData = [
@@ -116,7 +116,7 @@ const userProductData = [
 ];
 
 [legacyServices, legacyProducts, branches, legacyHomeHighlights, productData, userProductData].forEach(items => {
-  items.forEach(item => { if (item.image) item.image = assetPath(item.image); });
+  items.forEach(item => { if (item.image) item.image = assetPath(item.image); if (item.images) item.images = item.images.map(image => assetPath(image)); });
 });
 
 const productGroup = (product) => {
@@ -228,8 +228,9 @@ function AboutSafe() { return <main><PageIntro eyebrow="About D Fashions" title=
 function Value({ n, title, text }) { return <div className="value"><span>{n}</span><h3>{title}</h3><p>{text}</p></div>; }
 
 function LegacyServiceCard({ item }) { return <article className="legacy-feature-card"><img src={item.image} alt={item.title} loading="lazy" /><div><span className="eyebrow">{item.no} · D Fashions service</span><h2>{item.title}</h2><p>{item.text}</p></div></article>; }
-function LegacyProductCard({ item }) { return <article className="legacy-product-card"><img src={item.image} alt={item.title} loading="lazy" /><div><span className="eyebrow">{item.no} · Old catalogue</span><h2>{item.title}</h2><p>{item.text}</p></div></article>; }
-function LegacyHomeHighlight({ item }) { return <article className="legacy-home-highlight"><img src={item.image} alt={item.title} loading="lazy" /><div><span className="eyebrow">D Fashions product</span><h3>{item.title}</h3><p>{item.text}</p><AppLink href="/products" className="text-link">Explore products <ArrowUpRight size={15} /></AppLink></div></article>; }
+function LegacyImageSet({ item, className }) { const images = item.images || [item.image]; return <div className={`${className}${images.length > 1 ? ' has-gallery' : ''}`}>{images.map((image, index) => <img key={`${item.title}-${index}`} src={image} alt={`${item.title}${images.length > 1 ? ` image ${index + 1}` : ''}`} loading="lazy" />)}</div>; }
+function LegacyProductCard({ item }) { return <article className="legacy-product-card"><LegacyImageSet item={item} className="legacy-product-media" /><div><span className="eyebrow">{item.no} · Old catalogue</span><h2>{item.title}</h2><p>{item.text}</p></div></article>; }
+function LegacyHomeHighlight({ item }) { return <article className="legacy-home-highlight"><LegacyImageSet item={item} className="legacy-home-highlight-media" /><div><span className="eyebrow">D Fashions product</span><h3>{item.title}</h3><p>{item.text}</p><AppLink href="/products" className="text-link">Explore products <ArrowUpRight size={15} /></AppLink></div></article>; }
 function BranchCard({ branch }) { return <article className="branch-card"><div className="branch-media"><img src={branch.image} alt={`${branch.title} — D Fashions`} loading="lazy" /><span className="branch-icon"><MapPin size={18} /></span></div><div className="branch-copy"><span className="eyebrow">D Fashions location</span><h2>{branch.title}</h2><p>{branch.address}</p><a href={`tel:${branch.phone.replace(/\s/g, '')}`}><Phone size={15} />{branch.phone}</a><a className="branch-map-link" href={branch.map} target="_blank" rel="noreferrer"><MapPin size={15} />Open in Maps <ArrowUpRight size={14} /></a></div></article>; }
 
 function Branches() { return <main><PageIntro eyebrow="Branches" title={<>Close to the<br /><em>people we serve.</em></>} lead="D Fashions serves Sri Lankan customers through its factory and branch network. Use the details below to plan a visit or start an order conversation." /><section className="section"><div className="container branch-grid">{branches.map(branch => <BranchCard key={branch.title} branch={branch} />)}<article className="branch-contact-card"><span className="eyebrow">Branch contact</span><h2>Mr. Madhusanka</h2><a href="tel:+94776655123"><Phone size={15} />077 665 51 23</a></article></div></section><section className="contact-banner"><div className="container"><span className="eyebrow">Need a quotation?</span><h2>Talk to the<br /><em>nearest team.</em></h2><AppLink href="/contact" className="button">Contact D Fashions <ArrowUpRight size={17} /></AppLink></div></section></main>; }
